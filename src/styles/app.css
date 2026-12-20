@@ -137,7 +137,6 @@ p {
 .segments,
 .log-row,
 .day-row-top > span:last-child,
-.caption,
 input {
   font-variant-numeric: tabular-nums;
 }

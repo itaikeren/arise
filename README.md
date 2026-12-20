@@ -21,8 +21,9 @@ pnpm lint
 
 ## Put it on an iPhone
 
-Offline support needs the app to be served over HTTPS, so deploy `dist/` to any static host.
-Then open the URL in Safari → Share → Add to Home Screen.
+Live at **https://arise.itai.sh** (Vercel, deployed on every push to `main`).
+Open it in Safari → Share → Add to Home Screen. On a desktop browser the deployed site
+shows a QR code instead; local and LAN hosts always open the app.
 
 ## How it works
 
