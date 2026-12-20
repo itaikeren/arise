@@ -8,6 +8,9 @@ export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {
     ...minimal2023Preset,
+    // iOS puts icons with transparent edges on a white plate and shrinks them,
+    // so every icon is an opaque, edge-to-edge square.
+    transparent: { ...minimal2023Preset.transparent, padding: 0, resizeOptions: { background } },
     maskable: { sizes: [512], padding: 0, resizeOptions: { background } },
     apple: { sizes: [180], padding: 0, resizeOptions: { background } },
   },
