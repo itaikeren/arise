@@ -2,6 +2,7 @@ import { Dialog } from '@base-ui/react/dialog'
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { useRef, useState } from 'react'
+import { useAppUpdate } from '../lib/app-update'
 import { dayKey } from '../lib/dates'
 import { isBackupData, useStore, type BackupData } from '../lib/store'
 import { swatch, themes } from '../lib/theme'
@@ -21,6 +22,7 @@ export function SettingsSheet({ open, onOpenChange }: SettingsSheetProps) {
   const theme = useStore((s) => s.theme)
   const setTheme = useStore((s) => s.setTheme)
   const replaceData = useStore((s) => s.replaceData)
+  const updateReady = useAppUpdate((s) => s.ready)
   const fileRef = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState('')
 
@@ -117,10 +119,18 @@ export function SettingsSheet({ open, onOpenChange }: SettingsSheetProps) {
             </span>
           </div>
 
-          <a className="repo-link" href={REPO_URL} target="_blank" rel="noreferrer">
-            <GitHubIcon size={18} />
-            View on GitHub
-          </a>
+          <div className="about">
+            {updateReady && (
+              <button type="button" className="update-btn" onClick={() => window.location.reload()}>
+                Update ready · Restart
+              </button>
+            )}
+            <a className="repo-link" href={REPO_URL} target="_blank" rel="noreferrer">
+              <GitHubIcon size={18} />
+              View on GitHub
+            </a>
+            <span className="caption">Version {__APP_VERSION__}</span>
+          </div>
 
           <Dialog.Close className="btn-primary" style={{ background: 'var(--s2)', color: 'var(--tx)' }}>
             Done
