@@ -27,7 +27,7 @@ shows a QR code instead; local and LAN hosts always open the app.
 
 ## How it works
 
-- `src/lib/store.ts`: quests, log entries, the running timer and the theme, saved to IndexedDB.
+- `src/lib/store.ts`: quests, log entries and the running timer, saved to IndexedDB.
   Every update is a timestamped entry; nothing is reset or deleted at midnight.
 - `src/lib/progress.ts`: sums entries per day (or per Sunday-to-Saturday week), works out what's
   cleared, and calculates streaks. A day counts toward the streak when every daily quest is cleared.

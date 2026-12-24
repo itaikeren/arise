@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import { periodKey } from './dates'
 import { amountFor, buildTotals, daySummary, isCleared } from './progress'
-import type { ActiveTimer, Entry, Quest, QuestInput, ThemeName } from './types'
+import type { ActiveTimer, Entry, Quest, QuestInput } from './types'
 
 const idbStorage: StateStorage = {
   getItem: async (name) => (await get<string>(name)) ?? null,
@@ -24,7 +24,6 @@ interface PersistedState {
   quests: Quest[]
   entries: Entry[]
   activeTimer: ActiveTimer | null
-  theme: ThemeName
 }
 
 interface StoreState extends PersistedState {
@@ -38,7 +37,6 @@ interface StoreState extends PersistedState {
   toggleCheck: (questId: string) => void
   startTimer: (questId: string) => void
   stopTimer: () => void
-  setTheme: (theme: ThemeName) => void
   replaceData: (data: BackupData) => void
   /** Clears the celebration with this key; a newer one is left alone. */
   dismissCelebration: (key: string) => void
@@ -83,7 +81,6 @@ export const useStore = create<StoreState>()(
       quests: [],
       entries: [],
       activeTimer: null,
-      theme: 'system-blue',
       hydrated: false,
       celebration: null,
 
@@ -152,8 +149,6 @@ export const useStore = create<StoreState>()(
         getState().log(t.questId, seconds)
       },
 
-      setTheme: (theme) => setState({ theme }),
-
       replaceData: (data) => setState({ quests: data.quests, entries: data.entries, activeTimer: null }),
 
       dismissCelebration: (key) => setState((s) => (s.celebration?.key === key ? { celebration: null } : {})),
@@ -166,7 +161,6 @@ export const useStore = create<StoreState>()(
         quests: s.quests,
         entries: s.entries,
         activeTimer: s.activeTimer,
-        theme: s.theme,
       }),
       onRehydrateStorage: () => () => {
         useStore.setState({ hydrated: true })

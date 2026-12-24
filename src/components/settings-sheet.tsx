@@ -1,17 +1,11 @@
 import { Dialog } from '@base-ui/react/dialog'
-import { Toggle } from '@base-ui/react/toggle'
-import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { useRef, useState } from 'react'
 import { useAppUpdate } from '../lib/app-update'
 import { dayKey } from '../lib/dates'
 import { isBackupData, useStore, type BackupData } from '../lib/store'
-import { swatch, themes } from '../lib/theme'
-import type { ThemeName } from '../lib/types'
 import { GitHubIcon } from './icons'
 
 const REPO_URL = 'https://github.com/itaikeren/arise'
-
-const isThemeName = (v: string | undefined): v is ThemeName => themes.some((t) => t.id === v)
 
 interface SettingsSheetProps {
   open: boolean
@@ -19,8 +13,6 @@ interface SettingsSheetProps {
 }
 
 export function SettingsSheet({ open, onOpenChange }: SettingsSheetProps) {
-  const theme = useStore((s) => s.theme)
-  const setTheme = useStore((s) => s.setTheme)
   const replaceData = useStore((s) => s.replaceData)
   const updateReady = useAppUpdate((s) => s.ready)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -74,24 +66,6 @@ export function SettingsSheet({ open, onOpenChange }: SettingsSheetProps) {
           <Dialog.Title className="title" style={{ fontSize: 22 }}>
             Settings
           </Dialog.Title>
-
-          <div className="field">
-            <span className="label">Accent colour</span>
-            <ToggleGroup
-              className="theme-grid"
-              value={[theme]}
-              onValueChange={(v) => {
-                if (isThemeName(v[0])) setTheme(v[0])
-              }}
-            >
-              {themes.map((t) => (
-                <Toggle key={t.id} value={t.id} className="theme-opt">
-                  <span className="theme-dot" style={{ background: swatch(t.hue) }} />
-                  {t.label}
-                </Toggle>
-              ))}
-            </ToggleGroup>
-          </div>
 
           <div className="field">
             <span className="label">Backup</span>

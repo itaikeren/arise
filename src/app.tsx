@@ -1,11 +1,10 @@
 import { AnimatePresence, MotionConfig, motion, type Variants } from 'motion/react'
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect } from 'react'
 import { Dock } from './components/dock'
 import { SystemToast } from './components/system-toast'
 import { buildTotals, amountFor, questTarget } from './lib/progress'
 import { screenKey, useNav, type Screen } from './lib/nav'
 import { useStore } from './lib/store'
-import { applyTheme } from './lib/theme'
 import { FormScreen } from './screens/form-screen'
 import { HistoryScreen } from './screens/history-screen'
 import { QuestScreen } from './screens/quest-screen'
@@ -64,7 +63,6 @@ function useTimerWatcher() {
 
 export function App() {
   const hydrated = useStore((s) => s.hydrated)
-  const theme = useStore((s) => s.theme)
   const stack = useNav((s) => s.stack)
   const direction = useNav((s) => s.direction)
   const screen = stack[stack.length - 1]
@@ -72,8 +70,6 @@ export function App() {
   const root = stack.length === 1 && (screen.name === 'today' || screen.name === 'history') ? screen.name : null
 
   useTimerWatcher()
-
-  useLayoutEffect(() => applyTheme(theme), [theme])
 
   useEffect(() => {
     window.scrollTo(0, 0)

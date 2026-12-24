@@ -27,8 +27,6 @@ export interface ActiveTimer {
   startedAt: string
 }
 
-export type ThemeName = 'system-blue' | 'shadow-purple' | 'crimson' | 'ember-gold'
-
 export interface QuestInput {
   name: string
   kind: QuestKind
