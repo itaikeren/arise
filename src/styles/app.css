@@ -424,22 +424,22 @@ input {
   box-shadow: inset 0 0 0 1px var(--acc-line);
 }
 
-.toast-layer {
-  position: fixed;
-  top: calc(var(--safe-top) + 12px);
-  left: 0;
-  right: 0;
-  z-index: 50;
-  display: flex;
-  justify-content: center;
-  padding: 0 16px;
-  pointer-events: none;
+.toast-item {
+  width: 100%;
+}
+
+/* Sonner removes a toast 200ms after it closes but fades it over 400ms, which cuts
+   the fade short and reads as a blink. Finish the fade before the removal. */
+.toast-item[data-sonner-toast][data-removed='true'] {
+  transition-duration: 180ms;
 }
 
 .toast {
-  pointer-events: auto;
   width: 100%;
-  max-width: 448px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -1103,6 +1103,19 @@ input {
   background: var(--s2);
   font-size: 15px;
   font-weight: 600;
+}
+
+.repo-link {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  color: var(--mu);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 /* ---------- Empty state ---------- */

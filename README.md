@@ -32,4 +32,5 @@ shows a QR code instead; local and LAN hosts always open the app.
 - `src/lib/progress.ts`: sums entries per day (or per Sunday-to-Saturday week), works out what's
   cleared, and calculates streaks. A day counts toward the streak when every daily quest is cleared.
 - `src/screens/`: Today, quest detail (log), new/edit quest, History.
-- Animations use `motion`; the toggles, number steppers and dialogs use Base UI.
+- Swipe in from the left edge to go back (`src/components/swipe-back.tsx`); it's off while the quest form has unsaved edits.
+- Animations use `motion`; toasts use Sonner; the toggles, number steppers and dialogs use Base UI.

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { BackIcon, EditIcon, PauseIcon, PlayIcon } from '../components/icons'
 import { iconSwap, spring } from '../components/motion-presets'
 import { QuestGauge } from '../components/quest-gauge'
+import { SwipeBack } from '../components/swipe-back'
 import { useNow } from '../hooks/use-now'
 import { useTimerSeconds, useTotals } from '../hooks/use-progress'
 import { formatClock, formatDuration, periodKey } from '../lib/dates'
@@ -14,18 +15,19 @@ import type { Entry, Quest } from '../lib/types'
 
 export function QuestScreen({ questId }: { questId: string }) {
   const quest = useStore((s) => s.quests.find((q) => q.id === questId))
+  return <SwipeBack>{quest ? <QuestDetail quest={quest} /> : <MissingQuest />}</SwipeBack>
+}
+
+function MissingQuest() {
   const back = useNav((s) => s.back)
-  if (!quest) {
-    return (
-      <div className="screen plain">
-        <button type="button" className="icon-btn" aria-label="Back" onClick={back}>
-          <BackIcon />
-        </button>
-        <p className="caption">This quest no longer exists.</p>
-      </div>
-    )
-  }
-  return <QuestDetail quest={quest} />
+  return (
+    <div className="screen plain">
+      <button type="button" className="icon-btn" aria-label="Back" onClick={back}>
+        <BackIcon />
+      </button>
+      <p className="caption">This quest no longer exists.</p>
+    </div>
+  )
 }
 
 function QuestDetail({ quest }: { quest: Quest }) {

@@ -6,6 +6,9 @@ import { dayKey } from '../lib/dates'
 import { isBackupData, useStore, type BackupData } from '../lib/store'
 import { swatch, themes } from '../lib/theme'
 import type { ThemeName } from '../lib/types'
+import { GitHubIcon } from './icons'
+
+const REPO_URL = 'https://github.com/itaikeren/arise'
 
 const isThemeName = (v: string | undefined): v is ThemeName => themes.some((t) => t.id === v)
 
@@ -113,6 +116,11 @@ export function SettingsSheet({ open, onOpenChange }: SettingsSheetProps) {
               {status || 'Everything is stored only on this phone. Export now and then to keep a copy.'}
             </span>
           </div>
+
+          <a className="repo-link" href={REPO_URL} target="_blank" rel="noreferrer">
+            <GitHubIcon size={18} />
+            View on GitHub
+          </a>
 
           <Dialog.Close className="btn-primary" style={{ background: 'var(--s2)', color: 'var(--tx)' }}>
             Done

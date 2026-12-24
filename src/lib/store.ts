@@ -40,7 +40,8 @@ interface StoreState extends PersistedState {
   stopTimer: () => void
   setTheme: (theme: ThemeName) => void
   replaceData: (data: BackupData) => void
-  dismissCelebration: () => void
+  /** Clears the celebration with this key; a newer one is left alone. */
+  dismissCelebration: (key: string) => void
 }
 
 export interface BackupData {
@@ -155,7 +156,7 @@ export const useStore = create<StoreState>()(
 
       replaceData: (data) => setState({ quests: data.quests, entries: data.entries, activeTimer: null }),
 
-      dismissCelebration: () => setState({ celebration: null }),
+      dismissCelebration: (key) => setState((s) => (s.celebration?.key === key ? { celebration: null } : {})),
     }),
     {
       name: 'arise-store',
