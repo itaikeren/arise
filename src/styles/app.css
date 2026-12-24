@@ -51,6 +51,15 @@ body {
   overscroll-behavior: none;
 }
 
+/* An installed iOS app with a translucent status bar starts one status bar short of
+   the screen, and nothing can draw in the strip left at the bottom (WebKit 301108).
+   iOS gives the app the full screen once the page is at least that tall. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html {
+    min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px)));
+  }
+}
+
 button,
 input {
   font: inherit;
