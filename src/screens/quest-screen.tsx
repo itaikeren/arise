@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { BackIcon, EditIcon, PauseIcon, PlayIcon } from '../components/icons'
 import { iconSwap, spring } from '../components/motion-presets'
 import { QuestGauge } from '../components/quest-gauge'
+import { RollingAmount, RollingClock } from '../components/rolling-value'
 import { SwipeBack } from '../components/swipe-back'
 import { useNow } from '../hooks/use-now'
 import { useTimerSeconds, useTotals } from '../hooks/use-progress'
@@ -59,7 +60,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
   const subtitle = `${quest.frequency === 'daily' ? 'Daily' : 'Weekly'} · ${
     quest.kind === 'check' ? 'Check off' : `${quest.goal} ${unitLabel}`
   }`
-  const centerValue = quest.kind === 'check' ? '0/1' : isTime ? formatDuration(value) : formatAmount(quest, value)
+  const centerValue = quest.kind === 'check' ? '0/1' : isTime ? <RollingClock seconds={value} /> : <RollingAmount value={value} />
   const goalLabel = quest.kind === 'check' ? 'Not done yet' : isTime ? `of ${quest.goal}:00 min` : `of ${quest.goal} ${quest.unit}`
 
   const addCustom = () => {

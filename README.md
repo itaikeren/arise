@@ -35,4 +35,4 @@ shows a QR code instead; local and LAN hosts always open the app.
 - Swipe in from the left edge to go back (`src/components/swipe-back.tsx`); it's off while the quest form has unsaved edits.
 - The app updates itself in the background; Settings shows the running version (the commit) and a
   restart button once a newer one is ready (`src/lib/app-update.ts`).
-- Animations use `motion`; toasts use Sonner; the toggles, number steppers and dialogs use Base UI.
+- Animations use `motion`; toasts use Sonner; the big quest number uses NumberFlow; the toggles, number steppers and dialogs use Base UI.

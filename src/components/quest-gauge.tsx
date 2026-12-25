@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import type { ReactNode } from 'react'
 import { iconSwap, softSpring } from './motion-presets'
 
 const SIZE = 220
@@ -24,7 +25,7 @@ const blurSlide = {
 interface QuestGaugeProps {
   pct: number
   cleared: boolean
-  value: string
+  value: ReactNode
   goalLabel: string
   /** Shown beside "Cleared", e.g. "100 reps". */
   clearedNote: string
